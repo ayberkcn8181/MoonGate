@@ -1,4 +1,4 @@
-# proje003
+# MoonGate
 
 **CachyOS Welcome**'dan esinlenen, **dağıtımdan bağımsız** bir Linux karşılama ve bakım uygulaması.
 C++20 ve Qt6 Widgets ile yazılmıştır. Arayüz Türkçe ve İngilizcedir; dil sistem diline göre seçilir.
@@ -68,7 +68,7 @@ Derleme ve çalıştırma:
 ```sh
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
-./build/proje003            # dil zorlamak için: ./build/proje003 --lang en
+./build/moongate            # dil zorlamak için: ./build/moongate --lang en
 sudo cmake --install build  # isteğe bağlı: /usr/local altına kurar
 ```
 
@@ -103,7 +103,7 @@ resources/
   apps.json                Uygulama kataloğu (dağıtım başına paket adları)
   distros.json             Dağıtıma özel bağlantılar
 translations/
-  proje003_tr.ts           Türkçe çeviri
+  moongate_tr.ts           Türkçe çeviri
 ```
 
 ## Yeni uygulama eklemek
@@ -127,7 +127,7 @@ Kaynak metinler İngilizcedir. Yeni metin ekledikten sonra:
 
 ```sh
 cmake --build build --target update_translations   # .ts dosyasını günceller
-linguist6 translations/proje003_tr.ts              # veya elle düzenleyin
+linguist6 translations/moongate_tr.ts              # veya elle düzenleyin
 ```
 
 ## Lisans

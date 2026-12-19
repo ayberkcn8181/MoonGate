@@ -56,7 +56,7 @@ QString assetDir()
 {
     QString dir = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
     if (dir.isEmpty())
-        dir = QDir::tempPath() + QStringLiteral("/proje003");
+        dir = QDir::tempPath() + QStringLiteral("/moongate");
     dir += QStringLiteral("/theme");
     QDir().mkpath(dir);
     return dir;

@@ -80,7 +80,7 @@ QIcon themeIcon(const QStringList &names)
         if (QIcon::hasThemeIcon(n))
             return QIcon::fromTheme(n);
     }
-    return QIcon(QStringLiteral(":/icons/proje003.svg"));
+    return QIcon(QStringLiteral(":/icons/moongate.svg"));
 }
 
 }

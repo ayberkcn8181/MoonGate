@@ -24,7 +24,7 @@ MainWindow::MainWindow(AppContext &ctx, QWidget *parent)
     , m_ctx(ctx)
 {
     setWindowTitle(QLatin1String(AppInfo::DisplayName));
-    setWindowIcon(QIcon(QStringLiteral(":/icons/proje003.svg")));
+    setWindowIcon(QIcon(QStringLiteral(":/icons/moongate.svg")));
     resize(1060, 720);
 
     auto *central = new QWidget(this);
@@ -45,7 +45,7 @@ MainWindow::MainWindow(AppContext &ctx, QWidget *parent)
     brand->setContentsMargins(22, 0, 16, 10);
     brand->setSpacing(10);
     auto *logo = new QLabel(sidebar);
-    logo->setPixmap(QIcon(QStringLiteral(":/icons/proje003.svg")).pixmap(36, 36));
+    logo->setPixmap(QIcon(QStringLiteral(":/icons/moongate.svg")).pixmap(36, 36));
     auto *names = new QVBoxLayout;
     names->setSpacing(0);
     auto *appName = new QLabel(QLatin1String(AppInfo::DisplayName), sidebar);
@@ -204,7 +204,7 @@ QWidget *MainWindow::buildVistaChrome(QWidget *parent)
     addr->setContentsMargins(5, 2, 5, 2);
     addr->setSpacing(4);
     auto *addrIcon = new QLabel(address);
-    addrIcon->setPixmap(QIcon(QStringLiteral(":/icons/proje003.svg")).pixmap(16, 16));
+    addrIcon->setPixmap(QIcon(QStringLiteral(":/icons/moongate.svg")).pixmap(16, 16));
     m_breadcrumb = new QLabel(address);
     m_breadcrumb->setObjectName(QStringLiteral("breadcrumb"));
     addr->addWidget(addrIcon);
@@ -299,7 +299,7 @@ void MainWindow::showAbout()
 {
     QMessageBox box(this);
     box.setWindowTitle(tr("About %1").arg(QLatin1String(AppInfo::DisplayName)));
-    box.setIconPixmap(QIcon(QStringLiteral(":/icons/proje003.svg")).pixmap(64, 64));
+    box.setIconPixmap(QIcon(QStringLiteral(":/icons/moongate.svg")).pixmap(64, 64));
     box.setTextFormat(Qt::RichText);
     box.setText(QStringLiteral("<h3>%1 %2</h3>").arg(QLatin1String(AppInfo::DisplayName), QLatin1String(AppInfo::Version)));
     box.setInformativeText(

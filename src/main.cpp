@@ -1,16 +1,38 @@
 #include "appinfo.h"
 #include "core/appcontext.h"
+#include "core/autostart.h"
 #include "ui/mainwindow.h"
 #include "ui/theme.h"
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QFile>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QSettings>
+#include <QStandardPaths>
 #include <QTranslator>
 
 namespace {
+
+// The app used to be called "proje003": carry its settings and autostart entry over once.
+void migrateFromOldName()
+{
+    QSettings settings;
+    if (settings.value(QStringLiteral("migrated/proje003")).toBool())
+        return;
+    QSettings old(QStringLiteral("proje003"), QStringLiteral("proje003"));
+    for (const QString &key : old.allKeys())
+        if (!settings.contains(key))
+            settings.setValue(key, old.value(key));
+
+    const QString oldAutostart = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation)
+                                 + QStringLiteral("/autostart/proje003.desktop");
+    if (QFile::exists(oldAutostart) && QFile::remove(oldAutostart))
+        Autostart::setEnabled(true);
+
+    settings.setValue(QStringLiteral("migrated/proje003"), true);
+}
 
 QString resolveLanguage(const QString &setting)
 {
@@ -29,7 +51,8 @@ int main(int argc, char *argv[])
     QApplication::setApplicationDisplayName(QLatin1String(AppInfo::DisplayName));
     QApplication::setApplicationVersion(QLatin1String(AppInfo::Version));
     QApplication::setDesktopFileName(QLatin1String(AppInfo::Id));
-    QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/proje003.svg")));
+    QApplication::setWindowIcon(QIcon(QStringLiteral(":/icons/moongate.svg")));
+    migrateFromOldName();
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Distribution-agnostic Linux welcome and maintenance app"));

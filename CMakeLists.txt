@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(proje003
+project(MoonGate
     VERSION 0.1.0
     DESCRIPTION "Distribution-agnostic Linux welcome & maintenance app"
     LANGUAGES CXX)
@@ -18,7 +18,7 @@ qt_standard_project_setup()
 
 include(GNUInstallDirs)
 
-qt_add_executable(proje003
+qt_add_executable(moongate
     src/main.cpp
     src/appinfo.h
     src/core/appcontext.h
@@ -64,22 +64,22 @@ qt_add_executable(proje003
     src/ui/settingspage.cpp
 )
 
-target_include_directories(proje003 PRIVATE src)
-target_compile_definitions(proje003 PRIVATE
-    PROJE003_VERSION="${PROJECT_VERSION}"
+target_include_directories(moongate PRIVATE src)
+target_compile_definitions(moongate PRIVATE
+    MOONGATE_VERSION="${PROJECT_VERSION}"
     QT_NO_KEYWORDS
 )
-target_compile_options(proje003 PRIVATE
+target_compile_options(moongate PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic>)
-target_link_libraries(proje003 PRIVATE Qt6::Widgets)
+target_link_libraries(moongate PRIVATE Qt6::Widgets)
 
-qt_add_resources(proje003 "data"
+qt_add_resources(moongate "data"
     PREFIX "/"
     BASE resources
     FILES
         resources/apps.json
         resources/distros.json
-        resources/icons/proje003.svg
+        resources/icons/moongate.svg
         resources/icons/check.svg
         resources/icons/vista/back.svg
         resources/icons/vista/back-disabled.svg
@@ -87,13 +87,13 @@ qt_add_resources(proje003 "data"
         resources/icons/vista/forward-disabled.svg
 )
 
-qt_add_translations(proje003
-    TS_FILES translations/proje003_tr.ts
+qt_add_translations(moongate
+    TS_FILES translations/moongate_tr.ts
     RESOURCE_PREFIX "/i18n"
 )
 
-install(TARGETS proje003 RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES resources/proje003.desktop
+install(TARGETS moongate RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES resources/moongate.desktop
         DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES resources/icons/proje003.svg
+install(FILES resources/icons/moongate.svg
         DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
