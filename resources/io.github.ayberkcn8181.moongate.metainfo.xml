@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 ayberkcn8181 -->
+<component type="desktop-application">
+  <id>io.github.ayberkcn8181.moongate</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>MoonGate</name>
+  <summary>Set up and maintain your Linux system on any distribution</summary>
+  <summary xml:lang="tr">Linux sisteminizi her dağıtımda kurun ve bakımını yapın</summary>
+
+  <developer id="io.github.ayberkcn8181">
+    <name>ayberkcn8181</name>
+  </developer>
+
+  <description>
+    <p>
+      MoonGate is a welcome and maintenance assistant inspired by CachyOS Welcome that adapts
+      to the distribution it runs on.
+    </p>
+    <ul>
+      <li>Install popular applications from native packages or Flathub</li>
+      <li>Enable or disable services such as Bluetooth, printing, the firewall or SSH</li>
+      <li>Pick a DNS server for NetworkManager connections</li>
+      <li>Update the system, refresh mirrors, clean caches, fix package manager locks and keyrings</li>
+      <li>Modern (light/dark), Windows Vista and Windows 9x themes</li>
+    </ul>
+    <p>
+      Supported package managers: pacman, apt, dnf, rpm-ostree, zypper, xbps, apk, eopkg and portage.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">moongate.desktop</launchable>
+  <provides>
+    <binary>moongate</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/ayberkcn8181/MoonGate</url>
+  <url type="bugtracker">https://github.com/ayberkcn8181/MoonGate/issues</url>
+  <url type="vcs-browser">https://github.com/ayberkcn8181/MoonGate</url>
+
+  <categories>
+    <category>System</category>
+    <category>Settings</category>
+  </categories>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-19">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

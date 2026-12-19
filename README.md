@@ -48,31 +48,97 @@ Dağıtım `/etc/os-release` (`ID`, `ID_LIKE`) üzerinden algılanır, bulunamaz
 
 Init sistemleri: **systemd**, **OpenRC**, **runit**.
 
-## Derleme
+## Kurulum
 
-Bağımlılıklar:
+Hazır paketler ve AppImage [Releases](https://github.com/ayberkcn8181/MoonGate/releases) sayfasındadır.
+Dağıtımınıza uygun dosyayı indirip aşağıdaki komutla kurun (`0.1.0` yerine indirdiğiniz sürümü yazın).
+
+| Dağıtım | Dosya | Kurulum |
+|---|---|---|
+| **Debian 13** | `moongate_0.1.0_debian-13_amd64.deb` | `sudo apt install ./moongate_0.1.0_debian-13_amd64.deb` |
+| **Debian 12** | `moongate_0.1.0_debian-12_amd64.deb` | `sudo apt install ./moongate_0.1.0_debian-12_amd64.deb` |
+| **Ubuntu 24.04+**, Linux Mint 22, Pop!_OS, Zorin, Pardus | `moongate_0.1.0_ubuntu-24.04_amd64.deb` | `sudo apt install ./moongate_0.1.0_ubuntu-24.04_amd64.deb` |
+| **Fedora 44+**, Nobara | `moongate-0.1.0-1.fc44.x86_64.rpm` | `sudo dnf install ./moongate-0.1.0-1.fc44.x86_64.rpm` |
+| **openSUSE Tumbleweed** | `moongate-0.1.0-1.opensuse-tumbleweed.x86_64.rpm` | `sudo zypper install --allow-unsigned-rpm ./moongate-0.1.0-1.opensuse-tumbleweed.x86_64.rpm` |
+| **Arch**, CachyOS, EndeavourOS, Manjaro, Garuda | `moongate-0.1.0-1-x86_64.pkg.tar.zst` | `sudo pacman -U ./moongate-0.1.0-1-x86_64.pkg.tar.zst` |
+| **Diğer tüm dağıtımlar** (x86_64) | `MoonGate-0.1.0-x86_64.AppImage` | aşağıya bakın |
+
+Arch tabanlı sistemlerde paketi kendiniz de derleyebilirsiniz:
 
 ```sh
-# Fedora / Nobara
-sudo dnf install cmake gcc-c++ qt6-qtbase-devel qt6-qttools-devel
-# Arch / CachyOS
-sudo pacman -S cmake qt6-base qt6-tools
-# Debian / Ubuntu
-sudo apt install cmake g++ qt6-base-dev qt6-tools-dev qt6-l10n-tools
-# openSUSE
-sudo zypper install cmake gcc-c++ qt6-base-devel qt6-tools-devel qt6-linguist-devel
+git clone https://github.com/ayberkcn8181/MoonGate.git
+cd MoonGate/packaging/arch && makepkg -si
 ```
 
-Derleme ve çalıştırma:
+Fedora / openSUSE için `.spec` dosyası `packaging/rpm/moongate.spec` içindedir (COPR ve OBS ile de kullanılabilir).
+
+### AppImage (her dağıtım)
+
+Kurulum gerektirmez; Qt dahil her şey dosyanın içindedir.
 
 ```sh
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-./build/moongate            # dil zorlamak için: ./build/moongate --lang en
-sudo cmake --install build  # isteğe bağlı: /usr/local altına kurar
+chmod +x MoonGate-0.1.0-x86_64.AppImage
+./MoonGate-0.1.0-x86_64.AppImage
 ```
 
-Çalışma zamanı gereksinimleri: `polkit` (`pkexec`) ve bir polkit kimlik doğrulama aracı (KDE/GNOME'da hazır gelir). DNS ayarı için NetworkManager (`nmcli`).
+- "FUSE" hatası alırsanız: `libfuse2` (Debian/Ubuntu: `sudo apt install libfuse2t64`, Fedora: `sudo dnf install fuse-libs`)
+  paketini kurun ya da `./MoonGate-*.AppImage --appimage-extract-and-run` ile çalıştırın.
+- **NixOS**: `nix-shell -p appimage-run --run "appimage-run ./MoonGate-0.1.0-x86_64.AppImage"`
+- Menüye eklemek için [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) veya AppImageLauncher kullanılabilir.
+
+### Kaynak koddan kurulum
+
+Paketi olmayan dağıtımlar (Void, Alpine, Solus, Gentoo…) ya da en güncel kodu isteyenler için.
+Kurulum betiği dağıtımı tanır, derleme bağımlılıklarını kurar, derler ve `/usr/local` altına kurar:
+
+```sh
+git clone https://github.com/ayberkcn8181/MoonGate.git
+cd MoonGate
+./scripts/install-from-source.sh                 # bağımlılıklar + derleme + kurulum
+./scripts/install-from-source.sh --uninstall     # kaldırma
+```
+
+Seçenekler: `--no-deps` (bağımlılıkları kurma), `--prefix /usr` (farklı kurulum dizini).
+
+Elle yapmak isterseniz önce derleme bağımlılıklarını kurun:
+
+| Dağıtım | Komut |
+|---|---|
+| Debian / Ubuntu | `sudo apt install cmake g++ make libgl-dev qt6-base-dev qt6-tools-dev qt6-l10n-tools qt6-svg-dev qt6-svg-plugins pkexec` |
+| Fedora / Nobara | `sudo dnf install cmake gcc-c++ 'cmake(Qt6Widgets)' 'cmake(Qt6LinguistTools)' 'cmake(Qt6Svg)' polkit` |
+| openSUSE | `sudo zypper install cmake gcc-c++ 'cmake(Qt6Widgets)' 'cmake(Qt6LinguistTools)' 'cmake(Qt6Svg)' polkit` |
+| Arch / CachyOS | `sudo pacman -S --needed cmake gcc make qt6-base qt6-svg qt6-tools polkit` |
+| Void | `sudo xbps-install -S cmake gcc make qt6-base-devel qt6-tools-devel qt6-svg-devel polkit` |
+| Alpine | `doas apk add cmake g++ make qt6-qtbase-dev qt6-qttools-dev qt6-qtsvg-dev polkit` |
+| Solus | `sudo eopkg it -c system.devel && sudo eopkg it cmake qt6-base-devel qt6-tools-devel qt6-svg-devel` |
+| Gentoo | `sudo emerge dev-build/cmake dev-qt/qtbase:6 dev-qt/qttools:6 dev-qt/qtsvg:6 sys-auth/polkit` |
+
+Sonra derleyip kurun:
+
+```sh
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
+cmake --build build -j"$(nproc)"
+./build/moongate                  # kurmadan denemek için (dil: --lang en / --lang tr)
+sudo cmake --install build        # kurulum
+sudo xargs -d '\n' rm -f < build/install_manifest.txt   # kaldırma
+```
+
+Gereksinimler: CMake 3.21+, C++20 derleyici (GCC 11+ / Clang 14+), Qt 6.4+ (Widgets, Svg, LinguistTools).
+Çalışma zamanında `polkit` (`pkexec`) ve bir polkit kimlik doğrulama aracı gerekir (KDE/GNOME'da hazır gelir);
+DNS ayarı için NetworkManager (`nmcli`).
+
+### Paketleri kendiniz üretmek
+
+| Paket | Komut |
+|---|---|
+| `.deb` | `cmake -B build -DCMAKE_INSTALL_PREFIX=/usr && cmake --build build && (cd build && cpack -G DEB)` |
+| `.rpm` | kaynak arşivi `~/rpmbuild/SOURCES` içine koyup `rpmbuild -ba packaging/rpm/moongate.spec` |
+| Arch | `cd packaging/arch && makepkg -si` |
+| AppImage | `packaging/appimage/build-appimage.sh dist` |
+
+GitHub Actions (`.github/workflows/packages.yml`) her gönderimde tüm paketleri kendi dağıtımlarının
+konteynerlerinde derler, temiz bir konteynere kurup uygulamanın açıldığını test eder; `v*` etiketi
+gönderildiğinde paketleri bir GitHub Release olarak yayınlar.
 
 ## Proje yapısı
 
@@ -101,9 +167,18 @@ src/
     theme.*                Modern / Windows Vista / Windows 9x temaları
 resources/
   apps.json                Uygulama kataloğu (dağıtım başına paket adları)
+  moongate.desktop         Menü girdisi
+  io.github.ayberkcn8181.moongate.metainfo.xml   AppStream bilgisi (yazılım merkezleri)
   distros.json             Dağıtıma özel bağlantılar
 translations/
   moongate_tr.ts           Türkçe çeviri
+packaging/
+  arch/PKGBUILD            Arch tabanlı dağıtımlar
+  rpm/moongate.spec        Fedora / openSUSE
+  appimage/build-appimage.sh
+scripts/
+  install-from-source.sh   Kaynaktan kurulum / kaldırma
+.github/workflows/packages.yml   Paketleri derleyen ve yayınlayan CI
 ```
 
 ## Yeni uygulama eklemek

@@ -707,8 +707,14 @@ Settings Settings::load()
     Settings s;
     s.kind = kindFromKey(st.value(QStringLiteral("theme/kind"), QStringLiteral("modern")).toString());
     const QString mode = st.value(QStringLiteral("theme/mode")).toString();
-    if (mode.isEmpty())
+    if (mode.isEmpty()) {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
         s.mode = QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark ? Mode::Dark : Mode::Light;
+#else
+        const QColor window = QGuiApplication::palette().color(QPalette::Window);
+        s.mode = window.lightness() < 128 ? Mode::Dark : Mode::Light;
+#endif
+    }
     else
         s.mode = mode == QLatin1String("dark") ? Mode::Dark : Mode::Light;
     s.accent = st.value(QStringLiteral("theme/accent"), defaultAccentId()).toString();

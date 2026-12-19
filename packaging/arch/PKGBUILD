@@ -1,0 +1,33 @@
+# Maintainer: ayberkcn8181 <147531267+ayberkcn8181@users.noreply.github.com>
+#
+# Arch Linux, CachyOS, EndeavourOS, Manjaro, Garuda...
+# Build:   makepkg -si
+pkgname=moongate
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Distribution-agnostic Linux welcome and maintenance app inspired by CachyOS Welcome"
+arch=('x86_64' 'aarch64')
+url="https://github.com/ayberkcn8181/MoonGate"
+license=('MIT')
+depends=('qt6-base' 'qt6-svg' 'polkit' 'hicolor-icon-theme')
+makedepends=('cmake' 'qt6-tools')
+optdepends=('flatpak: install applications from Flathub'
+            'networkmanager: change the DNS server'
+            'qt6-wayland: native Wayland support'
+            'fwupd: firmware updates'
+            'reflector: rank Arch mirrors')
+source=("MoonGate-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# GitHub regenerates tag archives, so the checksum is not pinned here.
+sha256sums=('SKIP')
+
+build() {
+    cmake -B build -S "MoonGate-$pkgver" \
+        -DCMAKE_BUILD_TYPE=None \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install build
+    install -Dm644 "MoonGate-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
