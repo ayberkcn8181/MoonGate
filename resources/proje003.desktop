@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=proje003
+GenericName=Welcome
+GenericName[tr]=Hoş Geldiniz
+Comment=Set up and maintain your Linux system on any distribution
+Comment[tr]=Linux sisteminizi her dağıtımda kurun ve bakımını yapın
+Exec=proje003
+Icon=proje003
+Terminal=false
+Categories=System;Settings;Utility;Qt;
+Keywords=welcome;setup;install;tweaks;update;maintenance;
+Keywords[tr]=hoş geldin;kurulum;yükle;ayar;güncelle;bakım;
+StartupNotify=true

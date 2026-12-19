@@ -1,0 +1,149 @@
+{
+  "_comment": "Curated links per os-release ID. Types: website, docs, wiki, news, forum, support, chat, bugs, source, donate. os-release URLs are added automatically.",
+  "arch": [
+    {"type": "website", "url": "https://archlinux.org"},
+    {"type": "wiki", "url": "https://wiki.archlinux.org"},
+    {"type": "news", "url": "https://archlinux.org/news/"},
+    {"type": "forum", "url": "https://bbs.archlinux.org"},
+    {"type": "bugs", "url": "https://gitlab.archlinux.org/groups/archlinux/packaging/packages/-/issues"},
+    {"type": "donate", "url": "https://archlinux.org/donate/"}
+  ],
+  "cachyos": [
+    {"type": "website", "url": "https://cachyos.org"},
+    {"type": "wiki", "url": "https://wiki.cachyos.org"},
+    {"type": "forum", "url": "https://discuss.cachyos.org"},
+    {"type": "chat", "url": "https://discord.gg/cachyos-862292009423470592"},
+    {"type": "source", "url": "https://github.com/CachyOS"},
+    {"type": "donate", "url": "https://wiki.cachyos.org/donate/"}
+  ],
+  "manjaro": [
+    {"type": "website", "url": "https://manjaro.org"},
+    {"type": "wiki", "url": "https://wiki.manjaro.org"},
+    {"type": "forum", "url": "https://forum.manjaro.org"},
+    {"type": "source", "url": "https://gitlab.manjaro.org"},
+    {"type": "donate", "url": "https://manjaro.org/donate/"}
+  ],
+  "endeavouros": [
+    {"type": "website", "url": "https://endeavouros.com"},
+    {"type": "wiki", "url": "https://discovery.endeavouros.com"},
+    {"type": "forum", "url": "https://forum.endeavouros.com"},
+    {"type": "source", "url": "https://github.com/endeavouros-team"},
+    {"type": "donate", "url": "https://endeavouros.com/donate/"}
+  ],
+  "garuda": [
+    {"type": "website", "url": "https://garudalinux.org"},
+    {"type": "wiki", "url": "https://wiki.garudalinux.org"},
+    {"type": "forum", "url": "https://forum.garudalinux.org"},
+    {"type": "source", "url": "https://gitlab.com/garuda-linux"}
+  ],
+  "debian": [
+    {"type": "website", "url": "https://www.debian.org"},
+    {"type": "wiki", "url": "https://wiki.debian.org"},
+    {"type": "docs", "url": "https://www.debian.org/doc/"},
+    {"type": "news", "url": "https://www.debian.org/News/"},
+    {"type": "forum", "url": "https://forums.debian.net"},
+    {"type": "bugs", "url": "https://bugs.debian.org"},
+    {"type": "donate", "url": "https://www.debian.org/donations"}
+  ],
+  "ubuntu": [
+    {"type": "website", "url": "https://ubuntu.com"},
+    {"type": "docs", "url": "https://help.ubuntu.com"},
+    {"type": "forum", "url": "https://discourse.ubuntu.com"},
+    {"type": "support", "url": "https://askubuntu.com"},
+    {"type": "bugs", "url": "https://bugs.launchpad.net/ubuntu"}
+  ],
+  "linuxmint": [
+    {"type": "website", "url": "https://linuxmint.com"},
+    {"type": "docs", "url": "https://linuxmint.com/documentation.php"},
+    {"type": "news", "url": "https://blog.linuxmint.com"},
+    {"type": "forum", "url": "https://forums.linuxmint.com"},
+    {"type": "source", "url": "https://github.com/linuxmint"},
+    {"type": "donate", "url": "https://linuxmint.com/donors.php"}
+  ],
+  "pop": [
+    {"type": "website", "url": "https://system76.com/pop/"},
+    {"type": "docs", "url": "https://support.system76.com"},
+    {"type": "chat", "url": "https://chat.pop-os.org"},
+    {"type": "source", "url": "https://github.com/pop-os"}
+  ],
+  "zorin": [
+    {"type": "website", "url": "https://zorin.com/os/"},
+    {"type": "docs", "url": "https://help.zorin.com"},
+    {"type": "forum", "url": "https://forum.zorin.com"}
+  ],
+  "pardus": [
+    {"type": "website", "url": "https://www.pardus.org.tr"},
+    {"type": "docs", "url": "https://belge.pardus.org.tr"},
+    {"type": "forum", "url": "https://forum.pardus.org.tr"},
+    {"type": "source", "url": "https://github.com/pardus"}
+  ],
+  "fedora": [
+    {"type": "website", "url": "https://fedoraproject.org"},
+    {"type": "docs", "url": "https://docs.fedoraproject.org"},
+    {"type": "news", "url": "https://fedoramagazine.org"},
+    {"type": "forum", "url": "https://discussion.fedoraproject.org"},
+    {"type": "chat", "url": "https://chat.fedoraproject.org"},
+    {"type": "bugs", "url": "https://bugzilla.redhat.com"}
+  ],
+  "nobara": [
+    {"type": "website", "url": "https://nobaraproject.org"},
+    {"type": "wiki", "url": "https://wiki.nobaraproject.org"},
+    {"type": "chat", "url": "https://discord.gg/6y3BdzC"},
+    {"type": "source", "url": "https://github.com/Nobara-Project"},
+    {"type": "donate", "url": "https://www.patreon.com/gloriouseggroll"}
+  ],
+  "bazzite": [
+    {"type": "website", "url": "https://bazzite.gg"},
+    {"type": "docs", "url": "https://docs.bazzite.gg"},
+    {"type": "forum", "url": "https://universal-blue.discourse.group"},
+    {"type": "source", "url": "https://github.com/ublue-os/bazzite"}
+  ],
+  "opensuse-tumbleweed": [
+    {"type": "website", "url": "https://get.opensuse.org/tumbleweed/"},
+    {"type": "wiki", "url": "https://en.opensuse.org"},
+    {"type": "docs", "url": "https://doc.opensuse.org"},
+    {"type": "news", "url": "https://news.opensuse.org"},
+    {"type": "forum", "url": "https://forums.opensuse.org"},
+    {"type": "bugs", "url": "https://bugzilla.opensuse.org"}
+  ],
+  "opensuse-leap": [
+    {"type": "website", "url": "https://get.opensuse.org/leap/"},
+    {"type": "wiki", "url": "https://en.opensuse.org"},
+    {"type": "docs", "url": "https://doc.opensuse.org"},
+    {"type": "forum", "url": "https://forums.opensuse.org"},
+    {"type": "bugs", "url": "https://bugzilla.opensuse.org"}
+  ],
+  "void": [
+    {"type": "website", "url": "https://voidlinux.org"},
+    {"type": "docs", "url": "https://docs.voidlinux.org"},
+    {"type": "news", "url": "https://voidlinux.org/news/"},
+    {"type": "forum", "url": "https://www.reddit.com/r/voidlinux/"},
+    {"type": "source", "url": "https://github.com/void-linux"}
+  ],
+  "gentoo": [
+    {"type": "website", "url": "https://www.gentoo.org"},
+    {"type": "wiki", "url": "https://wiki.gentoo.org"},
+    {"type": "news", "url": "https://www.gentoo.org/news/"},
+    {"type": "forum", "url": "https://forums.gentoo.org"},
+    {"type": "bugs", "url": "https://bugs.gentoo.org"},
+    {"type": "donate", "url": "https://www.gentoo.org/donate/"}
+  ],
+  "alpine": [
+    {"type": "website", "url": "https://alpinelinux.org"},
+    {"type": "wiki", "url": "https://wiki.alpinelinux.org"},
+    {"type": "bugs", "url": "https://gitlab.alpinelinux.org/alpine/aports/-/issues"}
+  ],
+  "solus": [
+    {"type": "website", "url": "https://getsol.us"},
+    {"type": "docs", "url": "https://help.getsol.us"},
+    {"type": "forum", "url": "https://discuss.getsol.us"},
+    {"type": "source", "url": "https://github.com/getsolus"}
+  ],
+  "nixos": [
+    {"type": "website", "url": "https://nixos.org"},
+    {"type": "wiki", "url": "https://wiki.nixos.org"},
+    {"type": "docs", "url": "https://nixos.org/manual/nixos/stable/"},
+    {"type": "forum", "url": "https://discourse.nixos.org"},
+    {"type": "source", "url": "https://github.com/NixOS/nixpkgs"}
+  ]
+}
