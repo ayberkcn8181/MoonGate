@@ -123,6 +123,7 @@ set(CPACK_STRIP_FILES ON)
 set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
 set(CPACK_DEBIAN_PACKAGE_SECTION "admin")
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "qt6-svg-plugins, pkexec | policykit-1")
+# The SVG plugins are a separate package since Debian 13; before that they ship in libqt6svg6.
+set(CPACK_DEBIAN_PACKAGE_DEPENDS "qt6-svg-plugins | libqt6svg6, pkexec | policykit-1")
 set(CPACK_DEBIAN_PACKAGE_RECOMMENDS "flatpak, qt6-wayland, network-manager")
 include(CPack)

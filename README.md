@@ -104,7 +104,7 @@ Elle yapmak isterseniz önce derleme bağımlılıklarını kurun:
 
 | Dağıtım | Komut |
 |---|---|
-| Debian / Ubuntu | `sudo apt install cmake g++ make libgl-dev qt6-base-dev qt6-tools-dev qt6-l10n-tools qt6-svg-dev qt6-svg-plugins pkexec` |
+| Debian / Ubuntu | `sudo apt install cmake g++ make libgl-dev qt6-base-dev qt6-tools-dev qt6-l10n-tools qt6-svg-dev pkexec` (Debian 13+ için ayrıca `qt6-svg-plugins`) |
 | Fedora / Nobara | `sudo dnf install cmake gcc-c++ 'cmake(Qt6Widgets)' 'cmake(Qt6LinguistTools)' 'cmake(Qt6Svg)' polkit` |
 | openSUSE | `sudo zypper install cmake gcc-c++ 'cmake(Qt6Widgets)' 'cmake(Qt6LinguistTools)' 'cmake(Qt6Svg)' polkit` |
 | Arch / CachyOS | `sudo pacman -S --needed cmake gcc make qt6-base qt6-svg qt6-tools polkit` |

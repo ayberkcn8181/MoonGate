@@ -74,7 +74,9 @@ install_deps() {
         *" debian "*|*" ubuntu "*)
             run_root apt-get update
             run_root apt-get install -y cmake g++ make libgl-dev qt6-base-dev qt6-tools-dev qt6-l10n-tools \
-                qt6-svg-dev qt6-svg-plugins pkexec ;;
+                qt6-svg-dev pkexec
+            # Debian 13+ ships the SVG plugins separately (older releases include them in libqt6svg6).
+            run_root apt-get install -y qt6-svg-plugins 2>/dev/null || true ;;
         *" fedora "*|*" rhel "*|*" centos "*)
             if [ -e /run/ostree-booted ]; then
                 echo "Image based (rpm-ostree) system: build inside a toolbox/distrobox or use the AppImage." >&2
